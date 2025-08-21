@@ -1,0 +1,85 @@
+<div class="salary-dialog">
+  <h2 mat-dialog-title>{{ isEdit ? 'Edit Salary' : 'Add Salary' }}</h2>
+  <mat-dialog-content [formGroup]="salaryForm" class="dialog-container">
+    <div class="form-row">
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Employee</mat-label>
+        <mat-select formControlName="employeeId" required>
+          <mat-option *ngFor="let e of employees" [value]="e.id">{{ e.firstName }} {{ e.lastName }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Amount</mat-label>
+        <input matInput type="number" formControlName="amount" required>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Currency</mat-label>
+        <mat-select formControlName="currency" required>
+          <mat-option value="USD">USD</mat-option>
+          <mat-option value="EUR">EUR</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Frequency</mat-label>
+        <mat-select formControlName="frequency" required>
+          <mat-option value="hourly">Hourly</mat-option>
+          <mat-option value="monthly">Monthly</mat-option>
+          <mat-option value="yearly">Yearly</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Effective Date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="effectiveDate">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>End Date</mat-label>
+        <input matInput [matDatepicker]="picker2" formControlName="endDate">
+        <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+        <mat-datepicker #picker2></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Bonus</mat-label>
+        <input matInput type="number" formControlName="bonus">
+      </mat-form-field>
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Payroll Schedule</mat-label>
+        <mat-select formControlName="payrollSchedule">
+          <mat-option value="weekly">Weekly</mat-option>
+          <mat-option value="biweekly">Biweekly</mat-option>
+          <mat-option value="monthly">Monthly</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <h3>Benefits</h3>
+    <div class="form-row">
+      <mat-checkbox formControlName="healthInsurance">Health Insurance</mat-checkbox>
+      <mat-checkbox formControlName="dentalInsurance">Dental Insurance</mat-checkbox>
+      <mat-checkbox formControlName="visionInsurance">Vision Insurance</mat-checkbox>
+      <mat-checkbox formControlName="retirement401k">401k</mat-checkbox>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Paid Time Off (days)</mat-label>
+        <input matInput type="number" formControlName="paidTimeOff">
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()">Save</button>
+  </mat-dialog-actions>
+</div>

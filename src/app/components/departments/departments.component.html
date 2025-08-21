@@ -1,0 +1,131 @@
+<div class="departments-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-info">
+        <h1>
+          <mat-icon class="header-icon">corporate_fare</mat-icon>
+          Departments
+        </h1>
+        <p>Manage company departments and organizational structure</p>
+      </div>
+      <button mat-raised-button color="primary" (click)="openCreateDialog()" class="add-button">
+        <mat-icon>add</mat-icon>
+        Add Department
+      </button>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <mat-card class="search-card">
+    <mat-card-content>
+      <div class="search-container">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search departments</mat-label>
+          <input matInput 
+                 [(ngModel)]="searchTerm" 
+                 (keyup)="applyFilter()"
+                 placeholder="Search by name, description, or company...">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+        
+        <div class="search-info">
+          <mat-chip-list>
+            <mat-chip color="primary" selected>
+              {{ dataSource.filteredData.length }} departments
+            </mat-chip>
+          </mat-chip-list>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Departments Table -->
+  <mat-card class="table-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>corporate_fare</mat-icon>
+        Departments List
+      </mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="table-container" *ngIf="!loading; else loadingTemplate">
+        <mat-table [dataSource]="dataSource" matSort class="departments-table">
+
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Department</mat-header-cell>
+            <mat-cell *matCellDef="let department">
+              <div class="department-cell">
+                <div class="department-name">{{ department.name }}</div>
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <!-- Description Column -->
+          <ng-container matColumnDef="description">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Description</mat-header-cell>
+            <mat-cell *matCellDef="let department">
+              <div class="description-cell">{{ department.description }}</div>
+            </mat-cell>
+          </ng-container>
+
+          <!-- Company Column -->
+          <ng-container matColumnDef="company">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Company</mat-header-cell>
+            <mat-cell *matCellDef="let department">
+              <div class="company-cell">
+                {{ getCompanyName(department.companyId) }}
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <!-- Budget Column -->
+          <ng-container matColumnDef="budget">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Budget</mat-header-cell>
+            <mat-cell *matCellDef="let department">
+              <div class="budget-cell">
+                {{ department.budget | currency }}
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+            <mat-cell *matCellDef="let department">
+              <div class="actions-cell">
+                <button mat-icon-button 
+                        color="primary" 
+                        (click)="openEditDialog(department)"
+                        matTooltip="Edit Department">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button 
+                        color="warn" 
+                        (click)="deleteDepartment(department)"
+                        matTooltip="Delete Department">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;"
+                   [ngClass]="'table-row'"
+                   appHighlight></mat-row>
+        </mat-table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<!-- Loading Template -->
+<ng-template #loadingTemplate>
+  <div class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading departments...</p>
+  </div>
+</ng-template>

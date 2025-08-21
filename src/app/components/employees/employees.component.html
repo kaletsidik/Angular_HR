@@ -1,0 +1,150 @@
+<div class="employees-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-info">
+        <h1>
+          <mat-icon class="header-icon">people</mat-icon>
+          Employees
+        </h1>
+        <p>Manage your workforce and employee information</p>
+      </div>
+      <button mat-raised-button color="primary" (click)="openCreateDialog()" class="add-button">
+        <mat-icon>add</mat-icon>
+        Add Employee
+      </button>
+    </div>
+  </div>
+
+  <!-- Search and Filters -->
+  <mat-card class="search-card">
+    <mat-card-content>
+      <div class="search-container">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search employees</mat-label>
+          <input matInput 
+                 [(ngModel)]="searchTerm" 
+                 (keyup)="applyFilter()" 
+                 placeholder="Search by name, position, email...">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Status Filter</mat-label>
+          <mat-select [(value)]="statusFilter" (selectionChange)="onStatusFilterChange()">
+            <mat-option value="all">All Status</mat-option>
+            <mat-option value="active">Active</mat-option>
+            <mat-option value="inactive">Inactive</mat-option>
+            <mat-option value="terminated">Terminated</mat-option>
+          </mat-select>
+        </mat-form-field>
+        
+        <div class="search-info">
+          <mat-chip-list>
+            <mat-chip color="primary" selected>
+              {{ dataSource.filteredData.length }} employees
+            </mat-chip>
+          </mat-chip-list>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Employees Table -->
+  <mat-card class="table-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>people</mat-icon>
+        Employees List
+      </mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="table-container" *ngIf="!loading; else loadingTemplate">
+        <mat-table [dataSource]="dataSource" matSort class="employees-table">
+          
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Employee</mat-header-cell>
+            <mat-cell *matCellDef="let employee">
+              <div class="employee-cell">
+                <div class="employee-name">{{ employee.firstName }} {{ employee.lastName }}</div>
+                <div class="employee-contact">{{ employee.email }}</div>
+                <div class="employee-contact">{{ employee.phone }}</div>
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <!-- Position Column -->
+          <ng-container matColumnDef="position">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Position</mat-header-cell>
+            <mat-cell *matCellDef="let employee">
+              <div class="position-cell">{{ employee.position }}</div>
+            </mat-cell>
+          </ng-container>
+
+          <!-- Department Column -->
+          <ng-container matColumnDef="department">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Department</mat-header-cell>
+            <mat-cell *matCellDef="let employee">
+              <div class="department-cell">{{ getDepartmentName(employee.departmentId) }}</div>
+            </mat-cell>
+          </ng-container>
+
+          <!-- Company Column -->
+          <ng-container matColumnDef="company">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Company</mat-header-cell>
+            <mat-cell *matCellDef="let employee">
+              <div class="company-cell">{{ getCompanyName(employee.companyId) }}</div>
+            </mat-cell>
+          </ng-container>
+
+          <!-- Hire Date Column -->
+          <ng-container matColumnDef="hireDate">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Hire Date</mat-header-cell>
+            <mat-cell *matCellDef="let employee">
+              <div class="date-cell">{{ employee.hireDate | date:'mediumDate' }}</div>
+            </mat-cell>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+            <mat-cell *matCellDef="let employee">
+              <mat-chip [ngClass]="getStatusClass(employee.status)" 
+                        [appStatusColor]="employee.status">
+                {{ employee.status | titlecase }}
+              </mat-chip>
+            </mat-cell>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+            <mat-cell *matCellDef="let employee">
+              <div class="actions-cell">
+                <button mat-icon-button color="primary" (click)="openEditDialog(employee)" matTooltip="Edit Employee">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="deleteEmployee(employee)" matTooltip="Delete Employee">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row" appHighlight></mat-row>
+        </mat-table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<!-- Loading Template -->
+<ng-template #loadingTemplate>
+  <div class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading employees...</p>
+  </div>
+</ng-template>

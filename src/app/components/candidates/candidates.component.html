@@ -1,0 +1,109 @@
+<div class="candidates-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-info">
+        <h1>
+          <mat-icon class="header-icon">person_add</mat-icon>
+          Candidates
+        </h1>
+        <p>Manage job candidates and recruitment pipeline</p>
+      </div>
+      <button mat-raised-button color="primary" (click)="openCreateDialog()" class="add-button">
+        <mat-icon>add</mat-icon>
+        Add Candidate
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Card -->
+  <mat-card class="search-card">
+    <mat-card-content>
+      <div class="search-container">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search candidates</mat-label>
+          <input matInput [(ngModel)]="searchTerm" (keyup)="applyFilter()" placeholder="Search by name, position, status or company...">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+        <div class="search-info">
+          <mat-chip-list>
+            <mat-chip color="primary" selected>
+              {{ dataSource.filteredData.length }} candidates
+            </mat-chip>
+          </mat-chip-list>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Candidates Table -->
+  <mat-card class="table-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>people</mat-icon>
+        Candidates List
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="table-container" *ngIf="!loading; else loadingTemplate">
+        <mat-table [dataSource]="dataSource" matSort class="candidates-table">
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Name</mat-header-cell>
+            <mat-cell *matCellDef="let c">{{ c.firstName }} {{ c.lastName }}</mat-cell>
+          </ng-container>
+
+          <!-- Position Column -->
+          <ng-container matColumnDef="appliedPosition">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Position</mat-header-cell>
+            <mat-cell *matCellDef="let c">{{ c.appliedPosition }}</mat-cell>
+          </ng-container>
+
+          <!-- Company Column -->
+          <ng-container matColumnDef="company">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Company</mat-header-cell>
+            <mat-cell *matCellDef="let c">{{ getCompanyName(c.companyId) }}</mat-cell>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
+            <mat-cell *matCellDef="let c">{{ c.status | titlecase }}</mat-cell>
+          </ng-container>
+
+          <!-- Applied Date Column -->
+          <ng-container matColumnDef="applicationDate">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Applied</mat-header-cell>
+            <mat-cell *matCellDef="let c">{{ c.applicationDate | date:'mediumDate' }}</mat-cell>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+            <mat-cell *matCellDef="let c" class="actions-cell">
+              <button mat-icon-button color="primary" (click)="openEditDialog(c)" matTooltip="Edit">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="deleteCandidate(c)" matTooltip="Delete">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </mat-cell>
+          </ng-container>
+
+          <!-- Table Header & Rows -->
+          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></mat-row>
+        </mat-table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<!-- Loading Template -->
+<ng-template #loadingTemplate>
+  <div class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading candidates...</p>
+  </div>
+</ng-template>

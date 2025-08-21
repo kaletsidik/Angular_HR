@@ -1,0 +1,74 @@
+<div class="department-dialog">
+  <h2 mat-dialog-title>
+    <mat-icon>{{ isEdit ? 'edit' : 'add_business' }}</mat-icon>
+    {{ isEdit ? 'Edit Department' : 'Create New Department' }}
+  </h2>
+
+  <mat-dialog-content>
+    <form [formGroup]="departmentForm" class="department-form">
+      
+      <!-- Basic Information -->
+      <div class="form-section">
+        <h3>Department Information</h3>
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Department Name</mat-label>
+            <input matInput formControlName="name" required>
+            <mat-error>{{ getErrorMessage('name') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="3" required></textarea>
+            <mat-error>{{ getErrorMessage('description') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Company</mat-label>
+            <mat-select formControlName="companyId" required>
+              <mat-option *ngFor="let company of companies" [value]="company.id">
+                {{ company.name }}
+              </mat-option>
+            </mat-select>
+            <mat-error>{{ getErrorMessage('companyId') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Annual Budget</mat-label>
+            <input matInput formControlName="budget" type="number" min="0" required>
+            <span matPrefix>$&nbsp;</span>
+            <mat-error>{{ getErrorMessage('budget') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Manager ID (Optional)</mat-label>
+            <input matInput formControlName="managerId">
+            <mat-hint>Employee ID of the department manager</mat-hint>
+          </mat-form-field>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()" type="button">
+      Cancel
+    </button>
+    <button mat-raised-button 
+            color="primary" 
+            (click)="onSubmit()"
+            [disabled]="departmentForm.invalid">
+      <mat-icon>{{ isEdit ? 'save' : 'add' }}</mat-icon>
+      {{ isEdit ? 'Update' : 'Create' }} Department
+    </button>
+  </mat-dialog-actions>
+</div>

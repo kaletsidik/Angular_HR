@@ -1,0 +1,127 @@
+<div class="company-dialog">
+  <h2 mat-dialog-title>
+    <mat-icon>{{ isEdit ? 'edit' : 'add_business' }}</mat-icon>
+    {{ isEdit ? 'Edit Company' : 'Create New Company' }}
+  </h2>
+
+  <mat-dialog-content>
+    <form [formGroup]="companyForm" class="company-form">
+      
+      <!-- Basic Information -->
+      <div class="form-section">
+        <h3>Basic Information</h3>
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Company Name</mat-label>
+            <input matInput formControlName="name" required>
+            <mat-error>{{ getErrorMessage('name') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Industry</mat-label>
+            <input matInput formControlName="industry" required>
+            <mat-error>{{ getErrorMessage('industry') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row two-columns">
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" required>
+            <mat-error>{{ getErrorMessage('email') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Phone</mat-label>
+            <input matInput formControlName="phone" required>
+            <mat-error>{{ getErrorMessage('phone') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Website</mat-label>
+            <input matInput formControlName="website" type="url">
+            <mat-error>{{ getErrorMessage('website') }}</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Address Information -->
+      <div class="form-section" formGroupName="address">
+        <h3>Address Information</h3>
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Street Address</mat-label>
+            <input matInput formControlName="street" required>
+            <mat-error>{{ getNestedErrorMessage('address', 'street') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row two-columns">
+          <mat-form-field appearance="outline">
+            <mat-label>City</mat-label>
+            <input matInput formControlName="city" required>
+            <mat-error>{{ getNestedErrorMessage('address', 'city') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>State</mat-label>
+            <input matInput formControlName="state" required>
+            <mat-error>{{ getNestedErrorMessage('address', 'state') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row two-columns">
+          <mat-form-field appearance="outline">
+            <mat-label>ZIP Code</mat-label>
+            <input matInput formControlName="zipCode" required>
+            <mat-error>{{ getNestedErrorMessage('address', 'zipCode') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Country</mat-label>
+            <input matInput formControlName="country" required>
+            <mat-error>{{ getNestedErrorMessage('address', 'country') }}</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Company Details -->
+      <div class="form-section">
+        <h3>Company Details</h3>
+        
+        <div class="form-row two-columns">
+          <mat-form-field appearance="outline">
+            <mat-label>Founded Year</mat-label>
+            <input matInput formControlName="foundedYear" type="number" required>
+            <mat-error>{{ getErrorMessage('foundedYear') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Employee Count</mat-label>
+            <input matInput formControlName="employeeCount" type="number" required>
+            <mat-error>{{ getErrorMessage('employeeCount') }}</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()" type="button">
+      Cancel
+    </button>
+    <button mat-raised-button 
+            color="primary" 
+            (click)="onSubmit()"
+            [disabled]="companyForm.invalid">
+      <mat-icon>{{ isEdit ? 'save' : 'add' }}</mat-icon>
+      {{ isEdit ? 'Update' : 'Create' }} Company
+    </button>
+  </mat-dialog-actions>
+</div>

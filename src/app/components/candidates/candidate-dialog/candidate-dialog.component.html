@@ -1,0 +1,119 @@
+<div class="candidate-dialog">
+  <h2 mat-dialog-title>{{ isEdit ? 'Edit Candidate' : 'Add Candidate' }}</h2>
+  <mat-dialog-content [formGroup]="candidateForm" class="dialog-container">
+    <div class="form-row">
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>First Name</mat-label>
+        <input matInput formControlName="firstName" required>
+      </mat-form-field>
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Last Name</mat-label>
+        <input matInput formControlName="lastName" required>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" required>
+      </mat-form-field>
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Phone</mat-label>
+        <input matInput formControlName="phone" required>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Applied Position</mat-label>
+        <input matInput formControlName="appliedPosition" required>
+      </mat-form-field>
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Company</mat-label>
+        <mat-select formControlName="companyId" required>
+          <mat-option *ngFor="let c of companies" [value]="c.id">{{ c.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status" required>
+          <mat-option value="applied">Applied</mat-option>
+          <mat-option value="screening">Screening</mat-option>
+          <mat-option value="interviewing">Interviewing</mat-option>
+          <mat-option value="offered">Offered</mat-option>
+          <mat-option value="hired">Hired</mat-option>
+          <mat-option value="rejected">Rejected</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Application Date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="applicationDate">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>LinkedIn URL</mat-label>
+        <input matInput formControlName="linkedinUrl">
+      </mat-form-field>
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Resume (URL)</mat-label>
+        <input matInput formControlName="resume">
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field class="form-field" appearance="outline">
+        <mat-label>Experience (years)</mat-label>
+        <input matInput type="number" formControlName="experience">
+      </mat-form-field>
+    </div>
+
+    <h3>Skills</h3>
+    <div formArrayName="skills">
+      <div class="form-row" *ngFor="let s of skills.controls; let i = index">
+        <mat-form-field class="form-field" appearance="outline">
+          <mat-label>Skill</mat-label>
+          <input matInput [formControlName]="i">
+        </mat-form-field>
+        <button mat-mini-button color="warn" (click)="removeSkill(i)">Remove</button>
+      </div>
+      <button mat-button color="primary" (click)="addSkill()">Add Skill</button>
+    </div>
+
+    <h3>Education</h3>
+    <div formArrayName="education">
+      <div class="form-row" *ngFor="let e of education.controls; let j = index" [formGroupName]="j">
+        <mat-form-field class="form-field" appearance="outline">
+          <mat-label>Degree</mat-label>
+          <input matInput formControlName="degree">
+        </mat-form-field>
+        <mat-form-field class="form-field" appearance="outline">
+          <mat-label>Institution</mat-label>
+          <input matInput formControlName="institution">
+        </mat-form-field>
+        <mat-form-field class="form-field" appearance="outline">
+          <mat-label>Graduation Year</mat-label>
+          <input matInput type="number" formControlName="graduationYear">
+        </mat-form-field>
+        <button mat-mini-button color="warn" (click)="removeEducation(j)">Remove</button>
+      </div>
+      <button mat-button color="primary" (click)="addEducation()">Add Education</button>
+    </div>
+
+    <mat-form-field class="full-width" appearance="outline">
+      <mat-label>Notes</mat-label>
+      <textarea matInput rows="3" formControlName="notes"></textarea>
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()">Save</button>
+  </mat-dialog-actions>
+</div>

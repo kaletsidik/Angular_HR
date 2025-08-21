@@ -1,0 +1,146 @@
+<div class="dashboard-container" *ngIf="!loading; else loadingTemplate">
+  <!-- Welcome Header -->
+  <mat-card class="welcome-card">
+    <mat-card-content>
+      <div class="welcome-content">
+        <div class="welcome-text">
+          <h1>Welcome to HR Manager</h1>
+          <p>Manage your organization's human resources efficiently with our comprehensive dashboard</p>
+        </div>
+        <mat-icon class="welcome-icon">business_center</mat-icon>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <mat-card *ngFor="let stat of statCards" class="stat-card" [ngClass]="'stat-card-' + stat.color">
+      <mat-card-header>
+        <div mat-card-avatar class="stat-avatar" [ngClass]="'avatar-' + stat.color">
+          <mat-icon>{{ stat.icon }}</mat-icon>
+        </div>
+        <mat-card-title>{{ stat.title }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-value">{{ stat.value }}</div>
+        <div class="stat-description">Active records</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Salary Overview -->
+  <mat-card class="salary-card" *ngIf="stats">
+    <mat-card-header>
+      <div mat-card-avatar class="salary-avatar">
+        <mat-icon>attach_money</mat-icon>
+      </div>
+      <mat-card-title>Salary Overview</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="salary-amount">${{ stats.averageSalary | number:'1.0-0' }}</div>
+      <p class="salary-description">Average annual salary</p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Recent Activity -->
+  <div class="activity-grid">
+    <!-- Recent Employees -->
+    <mat-card class="activity-card">
+      <mat-card-header>
+        <div mat-card-avatar class="activity-avatar employees-avatar">
+          <mat-icon>people</mat-icon>
+        </div>
+        <mat-card-title>Recent Employees</mat-card-title>
+        <div class="header-spacer"></div>
+        <button mat-raised-button color="primary" routerLink="/employees">View All</button>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="activity-list">
+          <div *ngFor="let employee of recentEmployees" class="activity-item">
+            <div class="activity-info">
+              <div class="activity-name">{{ employee.firstName }} {{ employee.lastName }}</div>
+              <div class="activity-detail">{{ employee.position }}</div>
+              <div class="activity-company">
+                <mat-icon class="small-icon">business</mat-icon>
+                {{ getCompanyName(employee.companyId) }}
+              </div>
+            </div>
+            <mat-chip [color]="getStatusColor(employee.status)" selected>
+              {{ employee.status }}
+            </mat-chip>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Recent Candidates -->
+    <mat-card class="activity-card">
+      <mat-card-header>
+        <div mat-card-avatar class="activity-avatar candidates-avatar">
+          <mat-icon>person_add</mat-icon>
+        </div>
+        <mat-card-title>Recent Candidates</mat-card-title>
+        <div class="header-spacer"></div>
+        <button mat-raised-button color="accent" routerLink="/candidates">View All</button>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="activity-list">
+          <div *ngFor="let candidate of recentCandidates" class="activity-item">
+            <div class="activity-info">
+              <div class="activity-name">{{ candidate.firstName }} {{ candidate.lastName }}</div>
+              <div class="activity-detail">{{ candidate.appliedPosition }}</div>
+              <div class="activity-company">
+                <mat-icon class="small-icon">business</mat-icon>
+                {{ getCompanyName(candidate.companyId) }}
+              </div>
+            </div>
+            <mat-chip [color]="getStatusColor(candidate.status)" selected>
+              {{ candidate.status }}
+            </mat-chip>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Companies Overview -->
+  <mat-card class="companies-card">
+    <mat-card-header>
+      <div mat-card-avatar class="companies-avatar">
+        <mat-icon>business</mat-icon>
+      </div>
+      <mat-card-title>Companies Overview</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="companies-grid">
+        <div *ngFor="let company of companies" class="company-item">
+          <div class="company-info">
+            <h3>{{ company.name }}</h3>
+            <p class="company-industry">{{ company.industry }}</p>
+            <div class="company-location">
+              <mat-icon class="small-icon">location_on</mat-icon>
+              {{ company.address.city }}, {{ company.address.state }}
+            </div>
+          </div>
+          <div class="company-stats">
+            <mat-chip color="primary" selected>
+              {{ company.employeeCount }} employees
+            </mat-chip>
+            <div class="company-founded">
+              <mat-icon class="small-icon">event</mat-icon>
+              Founded {{ company.foundedYear }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<!-- Loading Template -->
+<ng-template #loadingTemplate>
+  <div class="loading-container">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading dashboard data...</p>
+  </div>
+</ng-template>

@@ -1,0 +1,195 @@
+.salaries-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0px 20px 20px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-info h1 {
+  display: flex;
+  align-items: center;
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  font-weight: 400;
+  color: #333;
+}
+
+.header-icon {
+  margin-right: 12px;
+  color: #1976d2;
+}
+
+.header-info p {
+  margin: 0;
+  color: #666;
+  font-size: 16px;
+}
+
+.add-button {
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 0 16px;
+  height: 36px;
+  background-color: #1976d2 !important;
+  color: #fff !important;
+  box-shadow: 0 2px 6px rgba(25,118,210,0.4) !important;
+}
+
+.add-button mat-icon {
+  margin-right: 8px;
+  color: inherit;
+}
+
+/* Search Section */
+.search-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 300px;
+}
+
+.search-info {
+  display: flex;
+  align-items: center;
+}
+
+/* Table Section */
+.table-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.salaries-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+}
+
+.mat-header-cell {
+  font-weight: 600;
+  font-size: 14px;
+  background-color: #f8fafc;
+  padding: 12px 16px;
+}
+
+.salaries-table mat-cell {
+  color: #555;
+  transition: background-color 0.3s ease;
+}
+
+/* Row hover effect */
+.salaries-table mat-row:hover {
+  background-color: #f0f4ff; /* row hover */
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* Cell hover effect */
+.salaries-table mat-cell:hover {
+  background-color: #e8f2ff; /* cell hover */
+}
+
+/* Actions cell */
+.actions-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.actions-cell .mat-icon-button {
+  background-color: #f5f9ff;
+  border: 1px solid #e3f2fd;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.actions-cell .mat-icon-button .mat-icon {
+  color: #1976d2;
+}
+
+.actions-cell .mat-icon-button:hover {
+  background-color: #e8f2ff;
+}
+
+.actions-cell .mat-icon-button:last-child {
+  background-color: #fff5f5;
+  border-color: #ffebee;
+}
+
+.actions-cell .mat-icon-button:last-child .mat-icon {
+  color: #d32f2f;
+}
+
+.actions-cell .mat-icon-button:last-child:hover {
+  background-color: #ffeaea;
+}
+
+/* Loading */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.loading-container p {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .salaries-container {
+    padding: 16px;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-field {
+    min-width: auto;
+  }
+
+  .salaries-table {
+    min-width: 500px;
+  }
+
+  .actions-cell {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,101 @@
+<div class="salaries-container">
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-info">
+        <h1>
+          <mat-icon class="header-icon">attach_money</mat-icon>
+          Salaries
+        </h1>
+        <p>Manage employee compensation and benefits</p>
+      </div>
+      <button mat-raised-button color="primary" (click)="openCreateDialog()" class="add-button">
+        <mat-icon>add</mat-icon>
+        Add Salary Record
+      </button>
+    </div>
+  </div>
+
+  <mat-card class="search-card">
+    <mat-card-content>
+      <div class="search-container">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search salaries</mat-label>
+          <input matInput [(ngModel)]="searchTerm" (keyup)="applyFilter()" placeholder="Search by employee, currency or frequency...">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <div class="search-info">
+          <mat-chip-list>
+            <mat-chip color="primary" selected>
+              {{ dataSource.filteredData.length }} salary records
+            </mat-chip>
+          </mat-chip-list>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Salaries Table -->
+  <mat-card class="table-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>list</mat-icon>
+        Salary Records
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="table-container" *ngIf="!loading; else loadingTemplate">
+        <mat-table [dataSource]="dataSource" matSort class="salaries-table">
+<!--Name column-->
+          <ng-container matColumnDef="employee">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Employee</mat-header-cell>
+            <mat-cell *matCellDef="let s">{{ getEmployeeName(s.employeeId) }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="amount">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Amount</mat-header-cell>
+            <mat-cell *matCellDef="let s">{{ s.amount | number }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="currency">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Currency</mat-header-cell>
+            <mat-cell *matCellDef="let s">{{ s.currency }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="frequency">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Frequency</mat-header-cell>
+            <mat-cell *matCellDef="let s">{{ s.frequency }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="effectiveDate">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Effective</mat-header-cell>
+            <mat-cell *matCellDef="let s">{{ s.effectiveDate | date:'mediumDate' }}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+            <mat-cell *matCellDef="let s">
+              <button mat-icon-button color="primary" (click)="openEditDialog(s)" matTooltip="Edit">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="deleteSalary(s)" matTooltip="Delete">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </mat-cell>
+          </ng-container>
+
+          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+        </mat-table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading salary records...</p>
+  </div>
+</ng-template>
